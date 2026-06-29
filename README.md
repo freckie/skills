@@ -43,3 +43,13 @@ Personally created and maintained here.
 - `obsidian-bases`
 - `obsidian-cli`
 - `obsidian-markdown`
+
+### Vendored from [stablyai/orca](https://github.com/stablyai/orca)
+
+- `computer-use`
+- `linear-tickets`
+- `orca-cli`
+- `orca-emulator`
+- `orca-emulator-android`
+- `orca-linear`
+- `orchestration`
