@@ -22,6 +22,7 @@ Personally created and maintained here.
 | `ait-start` | Apps in Toss onboarding & policy |
 | `git-commit` | Safe, consistent git commits |
 | `obsidian-conventions` | Personal Obsidian vault conventions |
+| `orca-personal` | Cross-project delegation via Orca (hand off to another project's `claude`) |
 | `ssh` | SSH guidelines |
 | `sync-my-skills` | Sync this repo's skills into the local skills path |
 | `troubleshoot-personal` | Troubleshoot issues with knowledges in Obsidian |
