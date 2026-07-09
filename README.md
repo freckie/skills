@@ -1,14 +1,26 @@
 # skills
 
 Personal collection of LLM skills for Claude Code / Codex. Each skill lives in its
-own top-level directory containing a `SKILL.md`. Skills are linked into the local
-skills path (`~/.claude/skills` or `~/.codex/skills`) via the `sync-my-skills` skill.
+own top-level directory containing a `SKILL.md`.
 
-## Skill origins
+## Install
 
-### Authored in this repo
+Skills are managed through the [Skills CLI](https://skills.sh/) (`npx skills`) and
+installed from this repo into the agent-shared skills path (`~/.agents/skills`,
+symlinked into `~/.claude/skills` / `~/.codex/skills`):
 
-Personally created and maintained here.
+```bash
+# 이 repo의 모든 스킬 설치 (Claude Code + Codex)
+npx skills add freckie/skills -g -a claude-code,codex -s '*' -y
+
+# 업데이트
+npx skills check
+npx skills update
+```
+
+## Skills
+
+Personally authored and maintained here.
 
 | Skill | Notes |
 | ----- | ----- |
@@ -24,33 +36,4 @@ Personally created and maintained here.
 | `obsidian-conventions` | Personal Obsidian vault conventions |
 | `orca-personal` | Cross-project delegation via Orca (hand off to another project's `claude`) |
 | `ssh` | SSH guidelines |
-| `sync-my-skills` | Sync this repo's skills into the local skills path |
 | `troubleshoot-personal` | Troubleshoot issues with knowledges in Obsidian |
-
-### Vendored from [manaflow-ai/cmux](https://github.com/manaflow-ai/cmux)
-
-- `cmux`
-- `cmux-browser`
-- `cmux-customization`
-- `cmux-diagnostics`
-- `cmux-markdown`
-- `cmux-settings`
-- `cmux-workspace`
-
-### Vendored from [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills)
-
-- `defuddle`
-- `json-canvas`
-- `obsidian-bases`
-- `obsidian-cli`
-- `obsidian-markdown`
-
-### Vendored from [stablyai/orca](https://github.com/stablyai/orca)
-
-- `computer-use`
-- `linear-tickets`
-- `orca-cli`
-- `orca-emulator`
-- `orca-emulator-android`
-- `orca-linear`
-- `orchestration`
