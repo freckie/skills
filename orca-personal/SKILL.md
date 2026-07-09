@@ -21,43 +21,51 @@ workspace and drive a fresh `claude` there.
 Example: the current project is `eu-svr-mgmt`. A required NEXUS change is handed off to the
 `nexus` project (do not edit `~/pfct/nexus` from the `eu-svr-mgmt` session).
 
-## Default delegation flow (existing worktree → new tab → split → claude on the right)
+## Default delegation flow (run `claude` in the worktree's first/default terminal)
 
-Use an **existing** worktree of the target project. Only create a new worktree if the user
+**Never create an extra tab or split for the AI.** `claude` must run in the worktree's
+**first (default) terminal** — the one Orca auto-opens on `worktree create`, or the existing
+default terminal of an existing worktree.
+
+Reuse an **existing** worktree of the target project. Only create a new worktree if the user
 explicitly asks for one.
 
-1. **Find the target project + an existing worktree.**
+1. **Find the target project + worktree.**
    ```
    orca repo list --json                              # projects are named like "1) NEXUS"
    orca worktree list --repo id:<repoId> --json       # or: orca worktree ps --json
    ```
    Pick an existing worktree (selector: `id:` / `name:` / `path:` / `branch:`).
-   Only if the user asks for a new worktree:
-   `orca worktree create --repo id:<repoId> --name <task> --no-parent --json`.
 
-2. **Create a new tab** (a new terminal) in that worktree — this becomes the left pane:
-   ```
-   orca terminal create --worktree <selector> --title "<task>" --json
-   ```
-   Capture its handle (`leftHandle`).
+2. **Get `claude` running in the first terminal — no new tab, no split.**
 
-3. **Split the pane horizontally and run `claude` in the new (right) pane:**
-   ```
-   orca terminal split --terminal <leftHandle> --direction horizontal --command "claude" --json
-   ```
-   `--direction horizontal` splits left/right in Orca. Capture the new pane's handle
-   (`rightHandle`). Launching `claude` as a terminal command avoids the `--agent claude`
-   path, which may be disabled in the Orca agent registry.
+   - **New worktree** (only if the user asked): launch the agent in the first terminal at
+     creation time:
+     ```
+     orca worktree create --repo id:<repoId> --name <task> --no-parent \
+       --agent claude --prompt "<full brief>" --json
+     ```
+     If the Orca agent registry has `--agent claude` disabled, create the worktree normally
+     (`orca worktree create ... --json`) and start claude in its first terminal as below.
 
-4. **Wait for claude, clear the trust prompt, then send a self-contained brief:**
+   - **Existing worktree**: take the **first** terminal's handle and start `claude` there:
+     ```
+     orca terminal list --worktree <selector> --json   # use the first terminal's handle
+     orca terminal send --terminal <firstHandle> --text "claude" --enter --json
+     ```
+     Only if the worktree has no terminal at all, create exactly ONE:
+     `orca terminal create --worktree <selector> --command "claude" --json`.
+
+3. **Wait for claude, clear the trust prompt, then send a self-contained brief** (skip if the
+   brief was already passed via `--agent claude --prompt`):
    ```
-   orca terminal wait --terminal <rightHandle> --for tui-idle --timeout-ms 90000 --json
-   orca terminal send --terminal <rightHandle> --text "" --enter --json    # dismiss folder-trust prompt if shown
-   orca terminal wait --terminal <rightHandle> --for tui-idle --timeout-ms 15000 --json
-   orca terminal send --terminal <rightHandle> --text "<full brief>" --enter --json
+   orca terminal wait --terminal <handle> --for tui-idle --timeout-ms 90000 --json
+   orca terminal send --terminal <handle> --text "" --enter --json    # dismiss folder-trust prompt if shown
+   orca terminal wait --terminal <handle> --for tui-idle --timeout-ms 15000 --json
+   orca terminal send --terminal <handle> --text "<full brief>" --enter --json
    ```
 
-5. This is a **full handoff**: stop monitoring after sending unless the user asks to
+4. This is a **full handoff**: stop monitoring after sending unless the user asks to
    supervise. Do NOT use `orca orchestration task-create` for a plain handoff.
 
 ## Writing the brief
@@ -83,5 +91,5 @@ self-contained and not dependent on the sender's session state.
   and the `status` field; a `✶` fragment appearing in the tail means claude is processing.
 - Terminal handles are runtime-scoped. If Orca restarts or a handle goes stale, reacquire
   with `orca terminal list --json`.
-- Report the target worktree path, branch, and pane handle back to the user so they can
-  open that pane and review the delegated work.
+- Report the target worktree path, branch, and terminal handle back to the user so they can
+  open that terminal and review the delegated work.
