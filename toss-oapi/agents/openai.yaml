@@ -1,0 +1,4 @@
+interface:
+  display_name: "토스증권 Open API"
+  short_description: "토스증권 Open API 작업을 역할별로 안내"
+  default_prompt: "Use $toss-oapi to route a Toss Securities Open API task to the right reference and workflow."

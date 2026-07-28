@@ -36,4 +36,9 @@ Personally authored and maintained here.
 | `obsidian-conventions` | Personal Obsidian vault conventions |
 | `orca-personal` | Cross-project delegation via Orca (hand off to another project's `claude`) |
 | `ssh` | SSH guidelines |
+| `toss-oapi` | Toss OpenAPI |
+| `toss-oapi-account` | Toss OpenAPI - account and holdings features |
+| `toss-oapi-auth` | Toss OpenAPI - shared authentication |
+| `toss-oapi-market` | Toss OpenAPI - market |
+| `toss-oapi-order` | Toss OpenAPI - order |
 | `troubleshoot-personal` | Troubleshoot issues with knowledges in Obsidian |

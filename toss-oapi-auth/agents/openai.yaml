@@ -1,0 +1,4 @@
+interface:
+  display_name: "토스증권 Open API 인증"
+  short_description: "Configure OAuth authentication and safe API access"
+  default_prompt: "Use $toss-oapi-auth to configure Toss Securities Open API authentication safely."

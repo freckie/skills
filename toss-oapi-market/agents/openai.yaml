@@ -1,0 +1,4 @@
+interface:
+  display_name: "토스증권 Open API 시세"
+  short_description: "Implement market data and stock information APIs"
+  default_prompt: "Use $toss-oapi-market to implement a Toss Securities market data API feature."

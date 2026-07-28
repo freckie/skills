@@ -1,0 +1,4 @@
+interface:
+  display_name: "토스증권 Open API 주문"
+  short_description: "Safely implement orders and conditional orders"
+  default_prompt: "Use $toss-oapi-order to implement a Toss Securities order or conditional-order flow safely."
