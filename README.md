@@ -33,6 +33,7 @@ Personally authored and maintained here.
 | `ait-revenue` | Apps in Toss monetization & settlement |
 | `ait-start` | Apps in Toss onboarding & policy |
 | `git-commit` | Safe, consistent git commits |
+| `korean-markdown-docs` | 한국어 마크다운 문서 작성 지침 |
 | `obsidian-conventions` | Personal Obsidian vault conventions |
 | `orca-personal` | Cross-project delegation via Orca (hand off to another project's `claude`) |
 | `ssh` | SSH guidelines |
