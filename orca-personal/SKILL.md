@@ -40,9 +40,9 @@ explicitly asks for one.
 2. **Get `claude` running in the first terminal — no new tab, no split.**
 
    - **New worktree** (only if the user asked): launch the agent in the first terminal at
-     creation time:
+     creation time, with a parent (see [Parent lineage](#parent-lineage)):
      ```
-     orca worktree create --repo id:<repoId> --name <task> --no-parent \
+     orca worktree create --repo id:<repoId> --name <task> --parent-worktree <parent> \
        --agent claude --prompt "<full brief>" --json
      ```
      If the Orca agent registry has `--agent claude` disabled, create the worktree normally
@@ -67,6 +67,25 @@ explicitly asks for one.
 
 4. This is a **full handoff**: stop monitoring after sending unless the user asks to
    supervise. Do NOT use `orca orchestration task-create` for a plain handoff.
+
+## Parent lineage
+
+Every new worktree gets a parent so the sidebar nests it under the work it came from
+(`N children` chip). Never pass `--no-parent` unless the user says the work is unrelated.
+
+Orca only accepts a parent from the **same repo and host**, so pick `<parent>` by case:
+
+| Caller session | Target repo | `<parent>` |
+| --- | --- | --- |
+| Same repo (default checkout or another worktree) | same | `active` |
+| Different repo, caller is inside a folder workspace | different | `folder:<folderId>` |
+| Different repo, otherwise | different | the target repo's default-branch worktree, e.g. `path:/Users/myunghyunkim/pfct/nexus` (absolute) |
+
+- A cross-repo `worktree:<id>` parent is not eligible and will not nest; do not use it.
+- Re-parent an existing worktree with
+  `orca worktree set --worktree <child> --parent-worktree <parent> --json`.
+- Confirm with `orca worktree show --worktree <child> --json` (`parentWorktreeId`) and report
+  the parent to the user.
 
 ## Writing the brief
 
