@@ -14,6 +14,10 @@ for the full terminal/worktree command reference.
 
 ## Policy
 
+This skill covers **different-repo** work only. For a worktree of the current repo, follow the
+Orca section in `~/.claude/CLAUDE.md`: create it without `--agent` and keep working in the
+current session.
+
 When the change a task needs lives in a **different repo/project than the current one**,
 do NOT edit that repo from the current session. Delegate it to the target project's Orca
 workspace and drive a fresh `claude` there.
